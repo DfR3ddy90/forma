@@ -1,0 +1,11 @@
+import puppeteer from 'puppeteer-core';
+const browser = await puppeteer.launch({ executablePath: '/data/user/0/ai.antigem/files/usr/bin/chromium-browser', headless: true, args: ['--no-sandbox','--disable-gpu','--disable-dev-shm-usage'] });
+const page = await browser.newPage(); await page.setViewport({width:1440,height:1000});
+const urls = new Set();
+page.on('response', r => { const u = r.url(); if (/\.(png|jpe?g|webp)(\?|$)/i.test(u)) urls.add(u.split('?')[0]); });
+await page.goto('https://www.apple.com/shop/buy-iphone/iphone-18-pro', {waitUntil:'domcontentloaded', timeout:60000}).catch(e=>console.error('goto',e.message));
+await new Promise(r=>setTimeout(r,12000));
+const imgs = await page.evaluate(()=>[...document.querySelectorAll('img')].map(i=>[i.currentSrc||i.src,i.alt]).filter(x=>x[0]&&!x[0].startsWith('data:')).slice(0,30));
+console.log('IMGS', imgs.map(x=>x.join(' | ')).join('\n'));
+console.log('NET', [...urls].filter(u=>/as-images|is\/iphone|is\/iphone-18/.test(u)).slice(0,30).join('\n'));
+await browser.close();

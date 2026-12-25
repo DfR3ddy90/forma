@@ -1,0 +1,20 @@
+{
+  "name": "forma",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Forma — independent design exhibition",
+  "packageManager": "pnpm@12.22.0",
+  "scripts": {
+    "dev": "vite --host 0.0.0.0",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview --host 0.0.0.0",
+    "shots": "node scripts/shots.mjs",
+    "qa": "node scripts/qa.mjs"
+  },
+  "devDependencies": {
+    "puppeteer-core": "^26.3.0",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6"
+  }
+}

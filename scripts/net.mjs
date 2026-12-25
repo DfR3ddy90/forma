@@ -1,0 +1,11 @@
+import puppeteer from 'puppeteer-core';
+const url = process.argv[2];
+const browser = await puppeteer.launch({ executablePath: '/data/user/0/ai.antigem/files/usr/bin/chromium-browser', headless: true, args: ['--no-sandbox','--disable-gpu','--disable-dev-shm-usage'] });
+const page = await browser.newPage();
+await page.setViewport({ width: 1440, height: 900 });
+const urls = new Set();
+page.on('response', r => { const u = r.url(); if (/\.(png|jpe?g|webp|avif)(\?|$)/i.test(u)) urls.add(u.split('?')[0]); });
+await page.goto(url, { waitUntil: 'domcontentloaded', timeout: 60000 }).catch(e => console.error('goto', e.message));
+await new Promise(r => setTimeout(r, 9000));
+for (const u of [...urls].sort()) console.log(u);
+await browser.close();
